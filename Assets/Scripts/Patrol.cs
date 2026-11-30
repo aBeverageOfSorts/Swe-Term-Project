@@ -46,6 +46,7 @@ public class Patrol : MonoBehaviour
 
     // Integer describing which waypoint in the array that the officer will try to move towards.
     private int dest = 0;
+    private int direction = 1; 
 
     // Variable that should be set to the player Transform.
     private Transform player;
@@ -126,7 +127,17 @@ public class Patrol : MonoBehaviour
         // If we are close to the destination, set a new destination.
         if(state == 0 && Vector2.Distance(transform.position, waypoints[dest].position) < tolerance)
         {
-            dest = (dest + 1) % waypoints.Length;
+            
+
+            if(dest == waypoints.Length -1) // If we have reached the end of the waypoints or the begging it reverses
+            {
+                direction = -1;
+
+            }else if (dest == 0)
+            {
+                direction = 1;
+            }
+            dest += direction;// mov to next waypoint
         }
 
         // Pursuit time.
