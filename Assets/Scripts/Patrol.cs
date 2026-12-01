@@ -46,6 +46,7 @@ public class Patrol : MonoBehaviour
 
     // Integer describing which waypoint in the array that the officer will try to move towards.
     private int dest = 0;
+    private int direction = 1; 
 
     // Variable that should be set to the player Transform.
     private Transform player;
@@ -120,19 +121,31 @@ public class Patrol : MonoBehaviour
         {
             // Take a step towards the destination.
             transform.position = Vector2.MoveTowards(transform.position, waypoints[dest].position, step);
-            transform.rotation = Quaternion.FromToRotation(Vector3.up, waypoints[dest].position - transform.position);
+            if (sight != null)
+                sight.rotation = Quaternion.FromToRotation(Vector3.up, waypoints[dest].position - transform.position);
         }
 
         // If we are close to the destination, set a new destination.
         if(state == 0 && Vector2.Distance(transform.position, waypoints[dest].position) < tolerance)
         {
-            dest = (dest + 1) % waypoints.Length;
+            
+
+            if(dest == waypoints.Length -1) // If we have reached the end of the waypoints or the begging it reverses
+            {
+                direction = -1;
+
+            }else if (dest == 0)
+            {
+                direction = 1;
+            }
+            dest += direction;// mov to next waypoint
         }
 
         // Pursuit time.
         if(state == 1)
         {
-            transform.rotation = Quaternion.FromToRotation(Vector3.up, player.position - transform.position);
+            if (sight != null)
+                sight.rotation = Quaternion.FromToRotation(Vector3.up, player.position - transform.position);
             transform.position = Vector2.MoveTowards(transform.position, player.position, step);
         }
     }
