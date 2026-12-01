@@ -25,6 +25,19 @@ public class Timer : MonoBehaviour
         //dont use real time because real time is unaffected by timescale
         //using timeSinceLevelLoad so time on the login screen doesnt count
         time = Time.timeSinceLevelLoad;
-        txt.text = "Time since game started: " + time.ToString();
+        //txt.text = "Time since game started: " + time.ToString();
+        //our version, shows Time 1:23.45
+        txt.text = "Time " + FormatTime(time);
+    }
+
+    //turns seconds into m:ss.hh
+    public static string FormatTime(float seconds)
+    {
+        //work in hundredths so it never shows 60.00
+        int total = Mathf.FloorToInt(seconds * 100f);
+        int minutes = total / 6000;
+        int secs = (total / 100) % 60;
+        int hundredths = total % 100;
+        return minutes + ":" + secs.ToString("00") + "." + hundredths.ToString("00");
     }
 }
