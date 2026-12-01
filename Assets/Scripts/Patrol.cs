@@ -121,7 +121,8 @@ public class Patrol : MonoBehaviour
         {
             // Take a step towards the destination.
             transform.position = Vector2.MoveTowards(transform.position, waypoints[dest].position, step);
-            transform.rotation = Quaternion.FromToRotation(Vector3.up, waypoints[dest].position - transform.position);
+            if (sight != null)
+                sight.rotation = Quaternion.FromToRotation(Vector3.up, waypoints[dest].position - transform.position);
         }
 
         // If we are close to the destination, set a new destination.
@@ -143,7 +144,8 @@ public class Patrol : MonoBehaviour
         // Pursuit time.
         if(state == 1)
         {
-            transform.rotation = Quaternion.FromToRotation(Vector3.up, player.position - transform.position);
+            if (sight != null)
+                sight.rotation = Quaternion.FromToRotation(Vector3.up, player.position - transform.position);
             transform.position = Vector2.MoveTowards(transform.position, player.position, step);
         }
     }
