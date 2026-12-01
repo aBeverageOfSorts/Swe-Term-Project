@@ -2,9 +2,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-//builds invisible wall colliders over the prison map
-//Tools > Last Chance > Build Map Walls, run it with PrisonLevel open
-//boxes were traced from map-2.png (pink walls, cell bars, yard fences + the map edge)
+//invisible walls over the prison map, Tools > Last Chance > Build Map Walls
+//boxes are traced from map-2.png (walls, cell bars, fences)
 public static class MapWallsBuilder
 {
     const string MapName = "SWE-PrisonMap";

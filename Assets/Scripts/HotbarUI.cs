@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-//hotbar at the bottom middle of the screen, built in code so theres nothing to set up
-//white boxes like the timer, number in the corner, rectangle once you own it, yellow = equipped
+//hotbar at the bottom of the screen, builds itself so theres nothing to set up
+//yellow box = equipped
 public class HotbarUI : MonoBehaviour
 {
     const float BoxSize = 100f;
@@ -47,7 +47,6 @@ public class HotbarUI : MonoBehaviour
 
         for (int i = 0; i < n; i++)
         {
-            //the white box
             var box = NewImage("Slot" + (i + 1), transform, BoxColor);
             var rt = box.rectTransform;
             rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
