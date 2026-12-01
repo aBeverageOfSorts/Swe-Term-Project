@@ -1,22 +1,22 @@
 using UnityEngine;
 
-//put this on an item lying on the map, walk into it to pick it up
-//no art yet so it draws a small colored rectangle
+//item on the map, walk into it to pick it up
+//no art yet so its just a colored rectangle
 [RequireComponent(typeof(SpriteRenderer))]
 [RequireComponent(typeof(BoxCollider2D))]
 public class ItemPickup : MonoBehaviour
 {
-    [Tooltip("1 = pistol, 2 = hammer, 3 = keycard, 4 = spare")]
-    [Range(1, 4)] public int slot = 1;
-
-    [Tooltip("size of the rectangle in world units")]
-    public Vector2 size = new Vector2(0.6f, 0.3f);
+    [Header("Item")]
+    [Tooltip("Which slot it goes in. 1 pistol, 2 hammer, 3 keycard, 4 spare.")]
+    [Range(1, 4)] [SerializeField] int slot = 1;
+    [Tooltip("Size of the rectangle in world units.")]
+    [SerializeField] Vector2 size = new Vector2(0.6f, 0.3f);
 
     static Sprite square;
 
     void Awake()
     {
-        //1x1 white square we can tint and stretch
+        //1x1 white square we can color and stretch
         if (square == null)
         {
             var tex = new Texture2D(1, 1);
@@ -46,7 +46,7 @@ public class ItemPickup : MonoBehaviour
         Destroy(gameObject);
     }
 
-    //so you can see it in scene view before pressing play
+    //shows it in scene view before you hit play
     void OnDrawGizmos()
     {
         Gizmos.color = PlayerInventory.SlotColors[Mathf.Clamp(slot, 1, 4) - 1];

@@ -1,8 +1,8 @@
 using System;
 using UnityEngine;
 
-//fixed slot inventory, 1 = pistol, 2 = hammer, 3 = keycard, 4 = spare
-//picking something up keeps it forever and equips it, 1-4 equips, space uses it
+//fixed slots: 1 pistol, 2 hammer, 3 keycard, 4 spare
+//pick up = keep it forever + auto equip, 1-4 to swap, space to use
 public class PlayerInventory : MonoBehaviour
 {
     public const int SlotCount = 4;
@@ -61,7 +61,7 @@ public class PlayerInventory : MonoBehaviour
         Changed?.Invoke();
     }
 
-    //item scripts (like the pistol) register here so space knows what to run
+    //item scripts hook in here so space knows what to run
     public void Register(int slot, IUsableItem item)
     {
         if (slot >= 0 && slot < SlotCount) items[slot] = item;
